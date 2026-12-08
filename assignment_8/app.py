@@ -1,10 +1,18 @@
+
 import streamlit as st
 import pandas as pd
 import joblib
+import os
 
-# Load the trained model and scaler
-model = joblib.load("logistic_model.pkl")
-scaler = joblib.load("scaler.pkl")
+# Get the directory where app.py is located
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Load trained model and scaler
+model_path = os.path.join(BASE_DIR, "logistic_model.pkl")
+scaler_path = os.path.join(BASE_DIR, "scaler.pkl")
+
+model = joblib.load(model_path)
+scaler = joblib.load(scaler_path)
 
 st.title("Diabetes Prediction using Logistic Regression")
 
@@ -33,7 +41,6 @@ if st.button("Predict"):
     })
 
     input_scaled = scaler.transform(input_data)
-
     prediction = model.predict(input_scaled)
 
     if prediction[0] == 1:
